@@ -195,6 +195,19 @@ settings_not_declared:
       - PYTHON_SCRIPT_MAX_OUTPUT_KB
       - PYTHON_SCRIPT_ALLOW_NETWORK
 
+  - reason: >-
+      Arrived with the bump to core 0.2.98, each with a safe default.
+      Measured at the tag: RUN_TRACE_RETENTION_DAYS is read only by
+      core/run_main.py (trace_retention_days, 30 days when absent or invalid)
+      for scheduler/trace_retention.py. BACKLOG_QUOTA_GROUPS is read only by
+      scheduler/backlog_worker.py: it maps agent IDs to shared upstream-quota
+      groups, so its value is specific to the agents of one installation, and
+      left empty the worker keeps the conservative global cooldown. Neither is
+      named by the setup checklist; exposing either is a product decision.
+    names:
+      - RUN_TRACE_RETENTION_DAYS
+      - BACKLOG_QUOTA_GROUPS
+
 # The other direction: variables this file declares that are NOT Settings
 # fields. Something still has to read them, or the platform collects a value
 # nobody consults -- the same failure as an undeclared variable, seen from the
